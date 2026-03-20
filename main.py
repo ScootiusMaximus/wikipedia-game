@@ -1,4 +1,5 @@
 import wikipedia as wp
+import warnings
 
 def get_random_page(triesleft=3):
     if triesleft > 0:
@@ -45,7 +46,8 @@ print("Please be patient, the API is very slow!")
 while True:
     try:
         turns += 1
-        point = do_turn(hint)
+        with warnings.catch_warnings(action="ignore"):
+            point = do_turn(hint)
         if point is None:
             break
         else:
